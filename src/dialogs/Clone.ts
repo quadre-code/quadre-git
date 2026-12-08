@@ -1,4 +1,4 @@
-import * as Promise from "bluebird";
+import * as Utils from "../Utils";
 import * as RemoteCommon from "./RemoteCommon";
 import * as Strings from "strings";
 import { Dialogs, Mustache } from "../brackets-modules";
@@ -34,7 +34,7 @@ function _attachEvents($dialog) {
 }
 
 export function show() {
-    defer = Promise.defer();
+    defer = Utils.defer();
 
     const templateArgs = {
         modeLabel: Strings.CLONE_REPOSITORY,

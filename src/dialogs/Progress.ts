@@ -1,6 +1,6 @@
-import * as Promise from "bluebird";
 import * as Strings from "strings";
 import { _, Dialogs, Mustache } from "../brackets-modules";
+import { ProgressPromise } from "../Utils";
 
 import template = require("text!src/dialogs/templates/progress-dialog.html");
 let lines;
@@ -25,7 +25,7 @@ export interface ShowOptions {
     postDelay?: number;
 }
 
-export function show(promise, title = null, options: ShowOptions = {}) {
+export function show(promise: ProgressPromise<any>, title = null, options: ShowOptions = {}) {
     if (!promise || !promise.finally || !promise.progressed) {
         throw new Error("Invalid argument for progress dialog!");
     }
@@ -89,7 +89,7 @@ export function show(promise, title = null, options: ShowOptions = {}) {
 }
 
 export function waitForClose() {
-    return new Promise((resolve) => {
+    return new Promise<void>((resolve) => {
         function check() {
             const visible = $("#git-progress-dialog").is(":visible");
             if (!visible) {

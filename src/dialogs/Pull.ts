@@ -1,5 +1,5 @@
 import * as Preferences from "../Preferences";
-import * as Promise from "bluebird";
+import * as Utils from "../Utils";
 import * as RemoteCommon from "./RemoteCommon";
 import * as Strings from "strings";
 import { Dialogs, Mustache } from "../brackets-modules";
@@ -49,7 +49,7 @@ function _show() {
 }
 
 export function show(_pullConfig) {
-    defer = Promise.defer();
+    defer = Utils.defer();
     pullConfig = _pullConfig;
     pullConfig.pull = true;
     RemoteCommon.collectInfo(pullConfig).then(_show);

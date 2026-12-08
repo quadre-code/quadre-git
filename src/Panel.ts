@@ -6,7 +6,6 @@ import {
     WorkspaceManager, ProjectManager, StringUtils
 } from "./brackets-modules";
 import * as moment from "moment";
-import * as Promise from "bluebird";
 import * as Git from "./git/GitCli";
 import * as Git2 from "./git/Git";
 import * as Events from "./Events";
@@ -59,7 +58,7 @@ function lintFile(filename) {
         codeInspectionPromise = Promise.reject(e);
     }
 
-    return Promise.cast(codeInspectionPromise);
+    return Promise.resolve(codeInspectionPromise);
 }
 
 function _makeDialogBig($dialog) {
@@ -287,13 +286,13 @@ function _doGitCommit($dialog, getCommitMessageElement, stagedDiff) {
         );
     }).catch((err) => {
         if (ErrorHandler.contains(err, "Please tell me who you are")) {
-            const defer = Promise.defer();
-            EventEmitter.emit(Events.GIT_CHANGE_USERNAME, null, () => {
-                EventEmitter.emit(Events.GIT_CHANGE_EMAIL, null, () => {
-                    defer.resolve();
+            return new Promise((resolve) => {
+                EventEmitter.emit(Events.GIT_CHANGE_USERNAME, null, () => {
+                    EventEmitter.emit(Events.GIT_CHANGE_EMAIL, null, () => {
+                        resolve();
+                    });
                 });
             });
-            return defer.promise;
         }
         return ErrorHandler.showError(err, "Git Commit failed");
     }).finally(() => {
@@ -450,7 +449,7 @@ function handleGitDelete(file) {
                     ErrorHandler.showError(err, "Could not resolve file");
                     return;
                 }
-                Promise.cast(ProjectManager.deleteItem(fileEntry))
+                Promise.resolve(ProjectManager.deleteItem(fileEntry))
                     .then(() => {
                         refresh();
                     })
@@ -857,7 +856,7 @@ function handleToggleUntracked() {
 
 function commitCurrentFile() {
     // do not return anything here, core expects jquery promise
-    Promise.cast(CommandManager.execute("file.save"))
+    Promise.resolve(CommandManager.execute("file.save"))
         .then(() => {
             return Git2.resetIndex();
         })
@@ -868,7 +867,7 @@ function commitCurrentFile() {
 
 function commitAllFiles() {
     // do not return anything here, core expects jquery promise
-    Promise.cast(CommandManager.execute("file.saveAll"))
+    Promise.resolve(CommandManager.execute("file.saveAll"))
         .then(() => {
             return Git2.resetIndex();
         })

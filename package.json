@@ -33,8 +33,7 @@
     "eslint": "eslint --ext .ts ./src",
     "tslint": "tslint -c tslint.json --project tsconfig.json",
     "tslint-node": "tslint -c tslint.json --project src/node/tsconfig.json",
-    "webpack-all": "npm run webpack-bluebird && npm run webpack-blueimp-md5 && npm run webpack-eventemitter2 && npm run webpack-marked && npm run webpack-moment && npm run webpack-urijs",
-    "webpack-bluebird": "webpack ./node_modules/bluebird/js/main/bluebird.js -o ./thirdparty/bluebird.browser.js -p --output-library-target=amd",
+    "webpack-all": "npm run webpack-blueimp-md5 && npm run webpack-eventemitter2 && npm run webpack-marked && npm run webpack-moment && npm run webpack-urijs",
     "webpack-blueimp-md5": "webpack ./node_modules/blueimp-md5/js/md5.js -o ./thirdparty/blueimp-md5.browser.js -p --output-library-target=amd",
     "webpack-eventemitter2": "webpack ./node_modules/eventemitter2/lib/eventemitter2.js -o ./thirdparty/eventemitter2.browser.js -p --output-library-target=amd",
     "webpack-marked": "webpack ./node_modules/marked/lib/marked.js -o ./thirdparty/marked.browser.js -p --output-library-target=amd",
@@ -43,7 +42,6 @@
     "prepublishOnly": "npm run test"
   },
   "dependencies": {
-    "bluebird": "2.11.0",
     "blueimp-md5": "^2.10.0",
     "eventemitter2": "^5.0.1",
     "marked": "^0.6.2",
@@ -52,7 +50,6 @@
     "which": "^1.3.1"
   },
   "devDependencies": {
-    "@types/bluebird": "2.0.30",
     "@types/blueimp-md5": "^2.7.0",
     "@types/jquery": "^2.0.53",
     "@types/marked": "^0.6.5",

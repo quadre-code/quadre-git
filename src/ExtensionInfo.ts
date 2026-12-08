@@ -1,5 +1,4 @@
 import { _, ExtensionManager, ExtensionUtils, FileSystem, FileUtils } from "./brackets-modules";
-import * as Promise from "bluebird";
 
 let packageJson;
 
@@ -17,7 +16,7 @@ export function get() {
         return jsonPromise;
     }
     const readPromise = FileUtils.readAsText(FileSystem.getFileForPath(getPackageJsonPath()));
-    jsonPromise = Promise.cast(readPromise)
+    jsonPromise = Promise.resolve(readPromise)
         .then((content) => {
             packageJson = JSON.parse(content);
             return packageJson;
@@ -37,7 +36,7 @@ export function getSync() {
 function loadRegistryInfo() {
     const registryInfo = ExtensionManager.extensions[packageJson.name].registryInfo;
     if (!registryInfo) {
-        return Promise.cast(ExtensionManager.downloadRegistry());
+        return Promise.resolve(ExtensionManager.downloadRegistry());
     }
     return Promise.resolve();
 }

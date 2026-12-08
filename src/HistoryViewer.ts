@@ -272,7 +272,7 @@ function render() {
 
 const initialize = _.once(() => {
     Git.getConfig("diff.tool")
-        .done((config) => useDifftool = !!config);
+        .then((config) => useDifftool = !!config);
 });
 
 export function show(commitInfo, doc, options) {

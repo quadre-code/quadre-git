@@ -3,7 +3,6 @@
 */
 
 import { git } from "../git/GitCli";
-import * as Promise from "bluebird";
 import * as URI from "URI";
 
 export function isAvailable() {

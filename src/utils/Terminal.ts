@@ -5,7 +5,6 @@ import * as Events from "../Events";
 import EventEmitter from "../EventEmitter";
 import ExpectedError from "../ExpectedError";
 import * as Preferences from "../Preferences";
-import * as Promise from "bluebird";
 import * as Utils from "../Utils";
 
 // Converts UNC (Samba) urls from `//server/` to `\\server\`
