@@ -3,14 +3,14 @@ import EventEmitter from "./EventEmitter";
 import * as Events from "./Events";
 import * as Git from "./git/GitCli";
 import * as Preferences from "./Preferences";
-import * as Promise from "bluebird";
+import * as Utils from "./Utils";
 
 let ignoreEntries = [];
 let newPaths = [];
 let modifiedPaths = [];
 
 function loadIgnoreContents() {
-    const defer = Promise.defer();
+    const defer = Utils.defer<string>();
     const gitRoot = Preferences.get("currentGitRoot");
     let excludeContents;
     let gitignoreContents;

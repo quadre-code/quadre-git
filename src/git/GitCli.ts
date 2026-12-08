@@ -7,14 +7,13 @@
     Format of the output should be specified in Git.js
 */
 
-import * as Promise from "bluebird";
 import * as Cli from "../Cli";
 import * as ErrorHandler from "../ErrorHandler";
 import * as Events from "../Events";
 import EventEmitter from "../EventEmitter";
 import ExpectedError from "../ExpectedError";
 import * as Preferences from "../Preferences";
-import { consoleDebug, defer, getProjectRoot, loadPathContent } from "../Utils";
+import { consoleDebug, defer, getProjectRoot, loadPathContent, ProgressPromise, deferWithProgress } from "../Utils";
 import { _, FileSystem, FileUtils } from "../brackets-modules";
 
 let _gitPath = null;
@@ -102,11 +101,11 @@ function _processQueue() {
         });
 }
 
-export function git(args: string[] = [], opts: Cli.CliOptions = {}): Promise<string> {
-    const rv = defer();
+export function git(args: string[] = [], opts: Cli.CliOptions = {}): ProgressPromise<string> {
+    const rv = deferWithProgress<string>();
     _gitQueue.push([rv, args, opts]);
     _processQueue();
-    return rv.promise as Promise<string>;
+    return rv.promise;
 }
 
 /*
@@ -589,7 +588,7 @@ export function commit(message, amend) {
     return new Promise((resolve, reject) => {
         // FUTURE: maybe use git commit --file=-
         const fileEntry = FileSystem.getFileForPath(Preferences.get("currentGitRoot") + ".quadreGitTemp");
-        Promise.cast(FileUtils.writeText(fileEntry, message))
+        Promise.resolve(FileUtils.writeText(fileEntry, message))
             .then(() => {
                 args.push("-F", ".quadreGitTemp");
                 return git(args);

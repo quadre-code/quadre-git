@@ -1,5 +1,4 @@
 import { FileSystem, FileUtils, ProjectManager } from "./brackets-modules";
-import * as Promise from "bluebird";
 import * as ErrorHandler from "./ErrorHandler";
 import * as Events from "./Events";
 import EventEmitter from "./EventEmitter";
@@ -17,7 +16,7 @@ function createGitIgnore() {
     const gitIgnorePath = Preferences.get("currentGitRoot") + ".gitignore";
     return Utils.pathExists(gitIgnorePath).then((exists) => {
         if (!exists) {
-            return Promise.cast(FileUtils.writeText(FileSystem.getFileForPath(gitIgnorePath), gitignoreTemplate));
+            return Promise.resolve(FileUtils.writeText(FileSystem.getFileForPath(gitIgnorePath), gitignoreTemplate));
         }
         return null;
     });
@@ -35,15 +34,15 @@ function handleGitInit() {
         return Git.init().catch((err) => {
 
             if (ErrorHandler.contains(err, "Please tell me who you are")) {
-                const defer = Promise.defer();
-                EventEmitter.emit(Events.GIT_CHANGE_USERNAME, null, () => {
-                    EventEmitter.emit(Events.GIT_CHANGE_EMAIL, null, () => {
-                        Git.init()
-                            .then((result) => defer.resolve(result))
-                            .catch((initErr) => defer.reject(initErr));
+                return new Promise((resolve, reject) => {
+                    EventEmitter.emit(Events.GIT_CHANGE_USERNAME, null, () => {
+                        EventEmitter.emit(Events.GIT_CHANGE_EMAIL, null, () => {
+                            Git.init()
+                                .then((result) => resolve(result))
+                                .catch((initErr) => reject(initErr));
+                        });
                     });
                 });
-                return defer.promise;
             }
 
             throw err;

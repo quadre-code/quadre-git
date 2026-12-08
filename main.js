@@ -1,7 +1,23 @@
 define(function (require, exports, module) {
+    if (typeof Promise.prototype.finally !== "function") {
+        Promise.prototype.finally = function (onFinally) {
+            if (typeof onFinally !== "function") {
+                return this.then(onFinally, onFinally);
+            }
+
+            const constructor = this.constructor || Promise;
+
+            return this.then(
+                (value) => constructor.resolve(onFinally()).then(() => value),
+                (reason) =>
+                    constructor.resolve(onFinally()).then(() => {
+                        throw reason;
+                    })
+            );
+        };
+    }
 
     // TODO: thirdparty module
-    require("bluebird");
     require("eventemitter2");
     require("marked");
     require("blueimp-md5");

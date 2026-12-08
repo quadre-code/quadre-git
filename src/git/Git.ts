@@ -5,7 +5,6 @@
 */
 
 import * as Preferences from "../Preferences";
-import * as Promise from "bluebird";
 import * as GitCli from "../git/GitCli";
 import * as Utils from "../Utils";
 

@@ -6,7 +6,6 @@ import * as Git from "./git/GitCli";
 import * as Git2 from "./git/Git";
 import * as Preferences from "./Preferences";
 import * as ProgressDialog from "./dialogs/Progress";
-import * as Promise from "bluebird";
 import * as PullDialog from "./dialogs/Pull";
 import * as PushDialog from "./dialogs/Push";
 import * as Strings from "strings";
@@ -117,7 +116,7 @@ function handleRemoteCreation() {
                 return [name, url];
             });
         })
-        .spread((name, url) => {
+        .then(([name, url]) => {
             return Git.createRemote(name, url).then(() => {
                 return refreshRemotesPicker();
             });

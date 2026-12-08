@@ -15,7 +15,6 @@ import * as ExtensionInfo from "./ExtensionInfo";
 import * as Setup from "./utils/Setup";
 import * as Preferences from "./Preferences";
 import * as Utils from "./Utils";
-import * as Promise from "bluebird";
 
 const CMD_ADD_TO_IGNORE = "git.addToIgnore";
 const CMD_REMOVE_FROM_IGNORE = "git.removeFromIgnore";
@@ -96,7 +95,7 @@ function removeItemFromGitingoreFromPanel() {
 }
 
 function _displayExtensionInfoIfNeeded() {
-    return new Promise((resolve) => {
+    return new Promise<void>((resolve) => {
         // Display settings panel on first start / changelog dialog on version change
         ExtensionInfo.get().then((packageJson) => {
             // do not display dialogs when running tests

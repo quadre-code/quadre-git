@@ -1,5 +1,4 @@
 import { ExtensionUtils, NodeConnection } from "./brackets-modules";
-import * as Promise from "bluebird";
 import * as Strings from "strings";
 import * as ErrorHandler from "./ErrorHandler";
 import ExpectedError from "./ExpectedError";
@@ -123,9 +122,15 @@ export interface CliOptions {
     timeoutExpected?: boolean;
 }
 
-export function cliHandler(method, cmd, args = [], opts: CliOptions = {}, retry = false): Promise<string | null> {
+export function cliHandler(
+    method,
+    cmd,
+    args = [],
+    opts: CliOptions = {},
+    retry = false
+): Utils.ProgressPromise<string | null> {
     const cliId = getNextCliId();
-    const deferred = Promise.defer() as Promise.Resolver<string | null>;
+    const deferred = Utils.deferWithProgress<string | null>();
 
     deferredMap[cliId] = deferred;
 
@@ -230,7 +235,7 @@ export function cliHandler(method, cmd, args = [], opts: CliOptions = {}, retry 
             setTimeout(() => {
                 if (!resolved) {
                     if (typeof opts.timeoutCheck === "function") {
-                        Promise.cast(opts.timeoutCheck())
+                        Promise.resolve(opts.timeoutCheck())
                             .catch((err) => {
                                 ErrorHandler.logError("timeoutCheck failed: " + opts.timeoutCheck.toString());
                                 ErrorHandler.logError(err);
@@ -302,11 +307,11 @@ export function pathExists(path) {
     });
 }
 
-export function spawnCommand(cmd, args = [], opts = {}): Promise<string | null> {
+export function spawnCommand(cmd, args = [], opts = {}): Utils.ProgressPromise<string | null> {
     return cliHandler("spawn", cmd, args, opts);
 }
 
-export function executeCommand(cmd, args = [], opts = {}): Promise<string | null> {
+export function executeCommand(cmd, args = [], opts = {}): Utils.ProgressPromise<string | null> {
     return cliHandler("execute", cmd, args, opts);
 }
 

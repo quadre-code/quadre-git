@@ -1,6 +1,6 @@
 import { Dialogs, Mustache } from "../brackets-modules";
 import * as RemoteCommon from "./RemoteCommon";
-import * as Promise from "bluebird";
+import * as Utils from "../Utils";
 import * as Strings from "strings";
 
 import template = require("text!src/dialogs/templates/push-dialog.html");
@@ -48,7 +48,7 @@ function _show() {
 }
 
 export function show(_pushConfig) {
-    defer = Promise.defer();
+    defer = Utils.defer();
     pushConfig = _pushConfig;
     pushConfig.push = true;
     RemoteCommon.collectInfo(pushConfig).then(_show);

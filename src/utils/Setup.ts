@@ -1,7 +1,6 @@
 import * as Cli from "../Cli";
 import * as Git from "../git/GitCli";
 import * as Preferences from "../Preferences";
-import * as Promise from "bluebird";
 import * as Utils from "../Utils";
 import { _ } from "../brackets-modules";
 

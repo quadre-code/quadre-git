@@ -7,7 +7,6 @@ import * as Events from "./Events";
 import EventEmitter from "./EventEmitter";
 import * as Git from "./git/GitCli";
 import * as Preferences from "./Preferences";
-import * as Promise from "bluebird";
 import * as Strings from "strings";
 
 import formatDiffTemplate = require("text!templates/format-diff.html");
@@ -272,7 +271,7 @@ export function isProjectRootWritable() {
         }
 
         // try writing some text into the temp file
-        Promise.cast(FileUtils.writeText(fileEntry, ""))
+        Promise.resolve(FileUtils.writeText(fileEntry, ""))
             .then(() => finish(true))
             .catch(() => finish(false));
     });
@@ -353,7 +352,7 @@ export function consoleDebug(msg) {
  *      file's new content. Errors are logged but no UI is shown.
  */
 export function reloadDoc(doc) {
-    return Promise.cast(FileUtils.readAsText(doc.file))
+    return Promise.resolve(FileUtils.readAsText(doc.file))
         .then((text) => {
             doc.refreshText(text, new Date());
         })
@@ -367,7 +366,7 @@ export function reloadDoc(doc) {
  *  strips trailing whitespace from all the diffs and adds \n to the end
  */
 function stripWhitespaceFromFile(filename: string, clearWholeFile: boolean = false) {
-    return new Promise((resolve, reject) => {
+    return new Promise<void>((resolve, reject) => {
 
         const fullPath = Preferences.get("currentGitRoot") + filename;
         const addEndlineToTheEndOfFile = Preferences.get("addEndlineToTheEndOfFile");
@@ -381,7 +380,7 @@ function stripWhitespaceFromFile(filename: string, clearWholeFile: boolean = fal
             }
             // clean the file
             const fileEntry = FileSystem.getFileForPath(fullPath);
-            return Promise.cast(FileUtils.readAsText(fileEntry))
+            return Promise.resolve(FileUtils.readAsText(fileEntry))
                 .catch((err) => {
                     ErrorHandler.logError(err + " on FileUtils.readAsText for " + fileEntry.fullPath);
                     return null;
@@ -429,7 +428,7 @@ function stripWhitespaceFromFile(filename: string, clearWholeFile: boolean = fal
                     }
 
                     text = lines.join("\n");
-                    return Promise.cast(FileUtils.writeText(fileEntry, text))
+                    return Promise.resolve(FileUtils.writeText(fileEntry, text))
                         .catch((err) => {
                             ErrorHandler.logError("Wasn't able to clean whitespace from file: " + fullPath);
                             resolve();
@@ -479,7 +478,7 @@ function stripWhitespaceFromFile(filename: string, clearWholeFile: boolean = fal
 }
 
 export function stripWhitespaceFromFiles(gitStatusResults, stageChanges) {
-    const notificationDefer = Promise.defer();
+    const notificationDefer = deferWithProgress();
     const startTime = (new Date()).getTime();
     let queue: Promise<any> = Promise.resolve();
 
@@ -494,7 +493,7 @@ export function stripWhitespaceFromFiles(gitStatusResults, stageChanges) {
 
                 queue = queue.then(() => {
                     const clearWholeFile = fileObj.status.indexOf(Git.FILE_STATUS.UNTRACKED) !== -1 ||
-                                         fileObj.status.indexOf(Git.FILE_STATUS.RENAMED) !== -1;
+                        fileObj.status.indexOf(Git.FILE_STATUS.RENAMED) !== -1;
 
                     const t = (new Date()).getTime() - startTime;
                     notificationDefer.progress(t + "ms - " + Strings.CLEAN_FILE_START + ": " + fileObj.file);
@@ -540,22 +539,101 @@ if (Preferences.get("clearWhitespaceOnSave")) {
     });
 }
 
-export function defer() {
-    return Promise.defer();
+export interface Deferred<T> {
+    promise: Promise<T>;
+    resolve: (value: T | PromiseLike<T>) => void;
+    reject: (reason?: any) => void;
+}
 
-    /* TODO: this won't work
-    const progressHandlers = [];
-    const progress = (...args) => {
-        console.log('progress -> ', progressHandlers.length, ...args);
-        progressHandlers.forEach(h => h(...args));
-    };
-    let resolve;
-    let reject;
-    const promise = new Promise((_resolve, _reject) => {
-        resolve = _resolve;
-        reject = _reject;
+export function defer<T = void>(): Deferred<T> {
+    let resolve!: (value: T | PromiseLike<T>) => void;
+    let reject!: (reason?: any) => void;
+    const promise = new Promise<T>((res, rej) => {
+        resolve = res;
+        reject = rej;
     });
-    (promise as any).progressed = (handler) => progressHandlers.push(handler);
-    return { promise, progress, resolve, reject };
-    */
+    return { promise, resolve, reject };
+}
+
+// Used to simplify transition from bluebird to native promise.
+// Ideally we should move away from it.
+export interface ProgressPromise<T, P = any> extends Promise<T> {
+    progressed(handler: (value: P) => void): this;
+
+    then<TResult1 = T, TResult2 = never>(
+        onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | null,
+        onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | null
+    ): ProgressPromise<TResult1 | TResult2, P>;
+
+    catch<TResult = never>(
+        onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | null
+    ): ProgressPromise<T | TResult, P>;
+
+    finally(onfinally?: (() => void) | null): ProgressPromise<T, P>;
+}
+
+// Used to simplify transition from bluebird to native promise.
+// Ideally we should move away from it.
+export function deferWithProgress<T = void, P = any>() {
+    const progressHandlers: Array<(value: P) => void> = [];
+    let isSettled = false;
+
+    const progress = (value: P) => {
+        if (isSettled) {
+            return;
+        }
+
+        Promise.resolve().then(() => {
+            if (!isSettled) {
+                progressHandlers.forEach((h) => h(value));
+            }
+        });
+    };
+
+    // Helper that wraps any native Promise so .then() / .catch() / .finally() keep .progressed
+    const enhance = <U>(basePromise: Promise<U>): ProgressPromise<U, P> => {
+        const p = basePromise as ProgressPromise<U, P>;
+
+        p.progressed = (handler: (value: P) => void) => {
+            progressHandlers.push(handler);
+            return p;
+        };
+
+        const origThen = p.then.bind(p);
+        p.then = ((onFulfilled?: any, onRejected?: any) =>
+            enhance(origThen(onFulfilled, onRejected))) as any;
+
+        const origCatch = p.catch.bind(p);
+        p.catch = ((onRejected?: any) =>
+            enhance(origCatch(onRejected))) as any;
+
+        if (p.finally) {
+            const origFinally = p.finally.bind(p);
+            p.finally = ((onFinally?: any) =>
+                enhance(origFinally(onFinally))) as any;
+        }
+
+        return p;
+    };
+
+    let resolve!: (value: T | PromiseLike<T>) => void;
+    let reject!: (reason?: any) => void;
+
+    const rawPromise = new Promise<T>((_resolve, _reject) => {
+        resolve = (val) => {
+            isSettled = true;
+            _resolve(val);
+        };
+        reject = (err) => {
+            isSettled = true;
+            _reject(err);
+        };
+    });
+
+    return {
+        promise: enhance(rawPromise),
+        progress,
+        resolve,
+        reject
+    };
 }
