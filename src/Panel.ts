@@ -286,7 +286,7 @@ function _doGitCommit($dialog, getCommitMessageElement, stagedDiff) {
         );
     }).catch((err) => {
         if (ErrorHandler.contains(err, "Please tell me who you are")) {
-            return new Promise((resolve) => {
+            return new Promise<void>((resolve) => {
                 EventEmitter.emit(Events.GIT_CHANGE_USERNAME, null, () => {
                     EventEmitter.emit(Events.GIT_CHANGE_EMAIL, null, () => {
                         resolve();
@@ -294,7 +294,11 @@ function _doGitCommit($dialog, getCommitMessageElement, stagedDiff) {
                 });
             });
         }
-        return ErrorHandler.showError(err, "Git Commit failed");
+
+        return new Promise<void>((resolve) => {
+            ErrorHandler.showError(err, "Git Commit failed");
+            resolve();
+        });
     }).finally(() => {
         EventEmitter.emit(Events.GIT_COMMITED);
         refresh();
