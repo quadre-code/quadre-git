@@ -68,7 +68,7 @@
     "lodash": "^4.17.11",
     "rimraf": "^2.6.3",
     "tslint": "^5.16.0",
-    "typescript": "~3.4.5",
+    "typescript": "^5.0.4",
     "webpack": "^4.30.0",
     "webpack-cli": "^3.3.1"
   },
