@@ -34,11 +34,11 @@
     "tslint": "tslint -c tslint.json --project tsconfig.json",
     "tslint-node": "tslint -c tslint.json --project src/node/tsconfig.json",
     "webpack-all": "npm run webpack-blueimp-md5 && npm run webpack-eventemitter2 && npm run webpack-marked && npm run webpack-moment && npm run webpack-urijs",
-    "webpack-blueimp-md5": "webpack ./node_modules/blueimp-md5/js/md5.js -o ./thirdparty/blueimp-md5.browser.js -p --output-library-target=amd",
-    "webpack-eventemitter2": "webpack ./node_modules/eventemitter2/lib/eventemitter2.js -o ./thirdparty/eventemitter2.browser.js -p --output-library-target=amd",
-    "webpack-marked": "webpack ./node_modules/marked/lib/marked.js -o ./thirdparty/marked.browser.js -p --output-library-target=amd",
-    "webpack-moment": "webpack ./node_modules/moment/moment.js -o ./thirdparty/moment.browser.js -p --output-library-target=amd",
-    "webpack-urijs": "webpack ./node_modules/urijs/src/URI.js -o ./thirdparty/urijs.browser.js -p --output-library-target=amd",
+    "webpack-blueimp-md5": "webpack ./node_modules/blueimp-md5/js/md5.js --output-path=./thirdparty --output-filename=blueimp-md5.browser.js --output-library-type=amd --mode=production",
+    "webpack-eventemitter2": "webpack ./node_modules/eventemitter2/lib/eventemitter2.js --output-path=./thirdparty --output-filename=eventemitter2.browser.js --output-library-type=amd --mode=production",
+    "webpack-marked": "webpack ./node_modules/marked/lib/marked.js --output-path=./thirdparty --output-filename=marked.browser.js --output-library-type=amd --mode=production",
+    "webpack-moment": "webpack ./node_modules/moment/moment.js --output-path=./thirdparty --output-filename=moment.browser.js --output-library-type=amd --mode=production",
+    "webpack-urijs": "webpack ./node_modules/urijs/src/URI.js --output-path=./thirdparty --output-filename=urijs.browser.js --output-library-type=amd --mode=production",
     "prepublishOnly": "npm run test"
   },
   "dependencies": {
@@ -68,9 +68,9 @@
     "lodash": "^4.18.1",
     "rimraf": "^3.0.2",
     "tslint": "^5.16.0",
-    "typescript": "~5.5.4",
-    "webpack": "^4.47.0",
-    "webpack-cli": "^3.3.12"
+    "typescript": "~5.6.3",
+    "webpack": "^5.113.0",
+    "webpack-cli": "^5.1.4"
   },
   "overrides": {
     "grunt-lesslint": {

@@ -6,4 +6,5 @@
 /git.log
 /npm-debug.log
 /thirdparty/*.browser.js
+/thirdparty/*.browser.js.LICENSE.txt
 /.vscode
