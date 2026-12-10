@@ -1,5 +1,5 @@
 {
   "devDependencies": {
-    "@types/node": "^12.20.6"
+    "@types/node": "^24.19.5"
   }
 }
