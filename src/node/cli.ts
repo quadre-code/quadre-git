@@ -175,12 +175,12 @@ function kill(
         return callback("Couldn't find process to kill with ID:" + cliId, false);
     }
     delete processMap[cliId];
-    ProcessUtils.getChildrenOfPid(process.pid, (err, children) => {
+    ProcessUtils.getChildrenOfPid(process.pid!, (err, children) => {
         if (err) {
             return callback(err, false);
         }
         // kill also parent process
-        children.push(process.pid);
+        children.push(process.pid!);
         children.forEach((pid) => {
             ProcessUtils.killSingleProcess(pid, (stderr, stdout) => {
                 if (stderr) {
