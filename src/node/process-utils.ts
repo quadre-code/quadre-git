@@ -81,17 +81,18 @@ export function executableExists(
     command: string,
     callback: (err: NodeJS.ErrnoException | null, exists: boolean, resolvedPath: string | null) => void
 ) {
-    which(command, (whichErr, _path) => {
-        if (whichErr) {
+    which(command)
+        .then((_path) => {
+            const path = Path.normalize(_path);
+            fs.stat(path, (statErr, stats) => {
+                if (statErr) {
+                    return callback(statErr, false, null);
+                }
+                const exists = stats.isFile();
+                return callback(null, exists, exists ? path : null);
+            });
+        })
+        .catch((whichErr) => {
             return callback(whichErr, false, null);
-        }
-        const path = Path.normalize(_path!);
-        fs.stat(path, (statErr, stats) => {
-            if (statErr) {
-                return callback(statErr, false, null);
-            }
-            const exists = stats.isFile();
-            return callback(null, exists, exists ? path : null);
         });
-    });
 }

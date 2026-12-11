@@ -2,7 +2,7 @@
 
 const _ = require("lodash");
 const exec = require("child_process").exec;
-const glob = require("glob");
+const { glob } = require("glob");
 const path = require("path");
 
 module.exports = function (grunt) {
