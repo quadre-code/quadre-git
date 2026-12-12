@@ -3,7 +3,6 @@ import * as ErrorHandler from "../ErrorHandler";
 import * as Git from "../git/GitCli";
 import * as Git2 from "../git/Git";
 import * as ProgressDialog from "./Progress";
-import * as URI from "URI";
 
 function fillBranches(config, $dialog) {
     Git.getAllBranches().then((branches) => {
@@ -26,9 +25,9 @@ export function collectInfo(config) {
             config.remoteUrl = remoteUrl;
 
             if (remoteUrl.match(/^https?:/)) {
-                const uri = new URI(remoteUrl);
-                config.remoteUsername = uri.username();
-                config.remotePassword = uri.password();
+                const parsedUrl = new URL(remoteUrl);
+                config.remoteUsername = parsedUrl.username;
+                config.remotePassword = parsedUrl.password;
             } else {
                 // disable the inputs
                 config._usernamePasswordDisabled = true;
@@ -108,12 +107,12 @@ export function collectValues(config, $dialog) {
     config.remotePassword = $dialog.find("input[name='password']").val();
 
     // new url that has to be set for merging
-    let remoteUrlNew;
+    let remoteUrlNew: string;
     if (config.remoteUrl.match(/^https?:/)) {
-        const uri = new URI(config.remoteUrl);
-        uri.username(config.remoteUsername);
-        uri.password(config.remotePassword);
-        remoteUrlNew = uri.toString();
+        const parsedUrl = new URL(config.remoteUrl);
+        parsedUrl.username = config.remoteUsername;
+        parsedUrl.password = config.remotePassword;
+        remoteUrlNew = parsedUrl.toString();
     }
 
     // assign remoteUrlNew only if it's different from the original url

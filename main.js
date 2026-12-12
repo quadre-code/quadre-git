@@ -22,7 +22,6 @@ define(function (require, exports, module) {
     require("marked");
     require("blueimp-md5");
     require("moment");
-    require("URI");
 
     // TODO: do a templates module
     require("text!src/dialogs/templates/clone-dialog.html");
