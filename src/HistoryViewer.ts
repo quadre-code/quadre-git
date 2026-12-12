@@ -1,5 +1,6 @@
 import { _, FileUtils, Mustache } from "./brackets-modules";
-import * as marked from "marked";
+import { marked } from "marked";
+import * as DOMPurify from "dompurify";
 import * as ErrorHandler from "./ErrorHandler";
 import * as Events from "./Events";
 import EventEmitter from "./EventEmitter";
@@ -184,7 +185,11 @@ function attachAdvancedEvents() {
 }
 
 function renderViewerContent(files, selectedFile) {
-    const bodyMarkdown = marked(commit.body, { gfm: true, breaks: true });
+    const bodyMarkdown = DOMPurify.sanitize(marked(commit.body, {
+        gfm: true,
+        breaks: true,
+        async: false
+    }));
 
     $viewer.append(Mustache.render(historyViewerTemplate, {
         commit,

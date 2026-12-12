@@ -20,6 +20,7 @@ define(function (require, exports, module) {
     // TODO: thirdparty module
     require("eventemitter2");
     require("marked");
+    require("dompurify");
     require("blueimp-md5");
     require("moment");
 

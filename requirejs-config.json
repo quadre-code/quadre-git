@@ -2,6 +2,7 @@
     "paths": {
         "eventemitter2": "./thirdparty/eventemitter2.browser",
         "marked": "./thirdparty/marked.browser",
+        "dompurify": "./thirdparty/dompurify.browser",
         "blueimp-md5": "./thirdparty/blueimp-md5.browser",
         "moment": "./thirdparty/moment.browser"
     },

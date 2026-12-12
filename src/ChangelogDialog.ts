@@ -2,7 +2,8 @@ import { Dialogs, FileSystem, FileUtils, Mustache, StringUtils } from "./bracket
 import * as Utils from "./Utils";
 import * as Preferences from "./Preferences";
 import * as Strings from "strings";
-import * as marked from "marked";
+import { marked } from "marked";
+import * as DOMPurify from "dompurify";
 
 import changelogDialogTemplate = require("text!templates/git-changelog-dialog.html");
 
@@ -16,9 +17,11 @@ export function show() {
 
     FileUtils.readAsText(FileSystem.getFileForPath(Utils.getExtensionDirectory() + "CHANGELOG.md"))
         .done((content) => {
-            $("#git-changelog", dialog.getElement()).html(marked(content, {
+            const contentHtml = DOMPurify.sanitize(marked.parse(content, {
                 gfm: true,
-                breaks: true
+                breaks: true,
+                async: false
             }));
+            $("#git-changelog", dialog.getElement()).html(contentHtml);
         });
 }
