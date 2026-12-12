@@ -3,8 +3,7 @@
         "eventemitter2": "./thirdparty/eventemitter2.browser",
         "marked": "./thirdparty/marked.browser",
         "blueimp-md5": "./thirdparty/blueimp-md5.browser",
-        "moment": "./thirdparty/moment.browser",
-        "URI": "./thirdparty/urijs.browser"
+        "moment": "./thirdparty/moment.browser"
     },
     "config": {
         "moment": {

@@ -3,7 +3,6 @@
 */
 
 import { git } from "../git/GitCli";
-import * as URI from "URI";
 
 export function isAvailable() {
     return git(["ftp"])
@@ -35,13 +34,13 @@ export function getScopes() {
 }
 
 export function addScope(scope, url) {
-    const uri = new URI(url);
-    const username = uri.username();
-    const password = uri.password();
+    const parsedUrl = new URL(url);
+    const username = parsedUrl.username;
+    const password = parsedUrl.password;
 
-    uri.username("");
-    uri.password("");
-    url = uri.toString(); // eslint-disable-line
+    parsedUrl.username = "";
+    parsedUrl.password = "";
+    url = parsedUrl.toString();
 
     const scopeArgs = ["config", "--add", "git-ftp." + scope + ".url", url];
     const usernameArgs = ["config", "--add", "git-ftp." + scope + ".user", username];
