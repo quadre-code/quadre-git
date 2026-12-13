@@ -1,5 +1,5 @@
 import {
-    _, CommandManager, Commands, Dialogs, DocumentManager, ExtensionUtils,
+    _, CommandManager, Commands, Dialogs, DocumentManager,
     FileSystem, FileUtils, LanguageManager, Mustache, ProjectManager
 } from "./brackets-modules";
 import * as ErrorHandler from "./ErrorHandler";

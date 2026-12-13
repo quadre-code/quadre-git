@@ -84,7 +84,7 @@ define({
     // CODE_INSPECTION_PROBLEMS:           "Code inspection problems:",
     CODE_INSPECTION_PROBLEMS:              "Problèmes lors de l’inspection du code :",
     // COLLAPSE_ALL:                       "Collapse all",
-    COLLAPSE_ALL:                          "Réduire tout" ,
+    COLLAPSE_ALL:                          "Réduire tout",
     // COLORED_AVATAR:                     "Colored avatar",
     COLORED_AVATAR:                        "Avatar coloré",
     // COMMAND_ARGUMENTS:                  "Command arguments",

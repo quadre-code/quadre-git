@@ -13,7 +13,7 @@ import * as Events from "../Events";
 import EventEmitter from "../EventEmitter";
 import ExpectedError from "../ExpectedError";
 import * as Preferences from "../Preferences";
-import { consoleDebug, defer, getProjectRoot, loadPathContent, ProgressPromise, deferWithProgress } from "../Utils";
+import { consoleDebug, getProjectRoot, loadPathContent, ProgressPromise, deferWithProgress } from "../Utils";
 import { _, FileSystem, FileUtils } from "../brackets-modules";
 
 let _gitPath = null;
@@ -50,7 +50,7 @@ export function setGitPath(path) {
 
 function strEndsWith(subjectString, searchString, position?) {
     let _position = position;
-    if (_position == null || _position > subjectString.length) {
+    if (_position === null || _position === undefined || _position > subjectString.length) {
         _position = subjectString.length;
     }
     _position -= searchString.length;

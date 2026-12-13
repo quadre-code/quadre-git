@@ -1,5 +1,3 @@
-/* global $ */
-
 import * as Events from "./Events";
 import EventEmitter from "./EventEmitter";
 

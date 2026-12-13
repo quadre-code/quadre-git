@@ -1,4 +1,4 @@
-import { ExtensionUtils, NodeConnection } from "./brackets-modules";
+import { NodeConnection } from "./brackets-modules";
 import * as Strings from "strings";
 import * as ErrorHandler from "./ErrorHandler";
 import ExpectedError from "./ExpectedError";
@@ -87,7 +87,7 @@ function normalizePathForOs(path) {
 // this functions prevents sensitive info from going further (like http passwords)
 function sanitizeOutput(str): string {
     if (typeof str !== "string") {
-        if (str != null) { // checks for both null & undefined
+        if (str !== null && str !== undefined) {
             return str.toString();
         }
         return "";

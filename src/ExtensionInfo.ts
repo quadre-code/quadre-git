@@ -1,4 +1,4 @@
-import { _, ExtensionManager, ExtensionUtils, FileSystem, FileUtils } from "./brackets-modules";
+import { _, ExtensionManager, FileSystem, FileUtils } from "./brackets-modules";
 
 let packageJson;
 

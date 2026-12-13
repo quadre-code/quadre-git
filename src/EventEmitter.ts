@@ -1,4 +1,3 @@
-import { _ } from "./brackets-modules";
 import { EventEmitter2 } from "eventemitter2";
 import * as Preferences from "./Preferences";
 import * as Utils from "./Utils";

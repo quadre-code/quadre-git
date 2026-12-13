@@ -202,11 +202,12 @@ function addAdditionalCommitInfo(commits) {
                 commit.date.title = date.format(format);
                 break;
             // mode 2: intelligent relative/formatted
-            case 2:
+            case 2: {
                 const relative = date.fromNow();
                 const formatted = date.format(format);
                 commit.date.shown = relative + " (" + formatted + ")";
                 commit.date.title = date.format(Strings.DATE_FORMAT);
+            }
                 break;
             // mode 3: formatted with own format (as pref)
             case 3:
