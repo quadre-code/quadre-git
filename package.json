@@ -34,7 +34,7 @@
     "webpack-all": "npm run webpack-blueimp-md5 && npm run webpack-eventemitter2 && npm run webpack-marked && npm run webpack-dompurify && npm run webpack-moment",
     "webpack-blueimp-md5": "webpack ./node_modules/blueimp-md5/js/md5.js --output-path=./thirdparty --output-filename=blueimp-md5.browser.js --output-library-type=amd --mode=production",
     "webpack-eventemitter2": "webpack ./node_modules/eventemitter2/lib/eventemitter2.js --output-path=./thirdparty --output-filename=eventemitter2.browser.js --output-library-type=amd --mode=production",
-    "webpack-marked": "webpack ./node_modules/marked/lib/marked.umd.js --output-path=./thirdparty --output-filename=marked.browser.js --output-library-type=amd --mode=production",
+    "webpack-marked": "webpack ./node_modules/marked/lib/marked.esm.js --output-path=./thirdparty --output-filename=marked.browser.js --output-library-type=amd --mode=production",
     "webpack-dompurify": "webpack ./node_modules/dompurify/dist/purify.js --output-path=./thirdparty --output-filename=dompurify.browser.js --output-library-type=amd --mode=production",
     "webpack-moment": "webpack ./node_modules/moment/moment.js --output-path=./thirdparty --output-filename=moment.browser.js --output-library-type=amd --mode=production",
     "prepublishOnly": "npm run test"

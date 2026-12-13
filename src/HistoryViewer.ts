@@ -185,7 +185,7 @@ function attachAdvancedEvents() {
 }
 
 function renderViewerContent(files, selectedFile) {
-    const bodyMarkdown = DOMPurify.sanitize(marked(commit.body, {
+    const bodyMarkdown = DOMPurify.sanitize(marked.parse(commit.body, {
         gfm: true,
         breaks: true,
         async: false
