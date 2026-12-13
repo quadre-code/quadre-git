@@ -4,9 +4,7 @@
     should not access GitCli directly.
 */
 
-import * as Preferences from "../Preferences";
 import * as GitCli from "../git/GitCli";
-import * as Utils from "../Utils";
 
 export function pushToNewUpstream(remoteName, remoteBranch) {
     return GitCli.push(remoteName, remoteBranch, ["--set-upstream"]);

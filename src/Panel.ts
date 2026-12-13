@@ -137,7 +137,8 @@ function _showCommitDialog(stagedDiff, _lintResults, prefilledMessage, commitMod
 
     Git.getCommitCounts()
         .then((commits) => {
-            const hasRemote = $gitPanel.find(".git-selected-remote").data("remote") != null;
+            const remote = $gitPanel.find(".git-selected-remote").data("remote");
+            const hasRemote = remote !== null && remote !== undefined;
             const hasCommitsAhead = commits.ahead > 0;
             toggleAmendCheckbox(!hasRemote || hasRemote && hasCommitsAhead);
         })

@@ -1,5 +1,3 @@
-/* global $ */
-
 import { _, AppInit, CommandManager, Menus, FileSystem, ProjectManager } from "./brackets-modules";
 import ExpectedError from "./ExpectedError";
 import * as Events from "./Events";

@@ -117,7 +117,7 @@ define(function (require, exports, module) {
 
         var extId = "unknown";
         var stack = new Error().stack.split("\n").slice(2).join("\n");
-        var m = stack.match(/extensions\/user\/([^\/]+)/);
+        var m = stack.match(/extensions\/user\/([^/]+)/);
         if (m) {
             extId = m[1];
         }
