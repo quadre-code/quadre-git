@@ -2,6 +2,15 @@
 
 **If you get an error right after updating just close all Quadre instances and start again. We are aware of this problem.**
 
+## 1.0.0 (15/12/2026)
+* Replace bluebird with native Promise
+* Replace urijs with native URL
+* Use dompurify to sanitize marked results
+* Update dependencies
+
+## 1.0.0-alpha.3 (02/05/2019)
+* Update dependencies
+
 ## 1.0.0-alpha.2 (25/01/2019)
 * Changed build scripts
 
